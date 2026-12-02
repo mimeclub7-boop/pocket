@@ -15,14 +15,14 @@
   "navbar": {
     "links": [
       {
-        "label": "App",
-        "href": "https://app.pocket-testnet.fi/trade"
+        "label": "Help",
+        "href": "https://discord.gg/CgSXdWwFDk"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Trade",
-      "href": "https://app.pocket-testnet.fi/trade"
+      "label": "Open app",
+      "href": "https://pocket.fi/home"
     }
   },
   "navigation": {
@@ -31,50 +31,57 @@
         "tab": "Documentation",
         "groups": [
           {
-            "group": "Get Started",
-            "icon": "rocket",
+            "group": "Pocket",
             "pages": [
-              "onboarding/getting-started",
-              "onboarding/connect-wallet",
-              "onboarding/email-login",
-              "onboarding/testnet-faucet"
-            ]
+              "index",
+              "company/about"
+            ],
+            "icon": "house"
+          },
+          {
+            "group": "Get started",
+            "pages": [
+              "get-started/getting-started",
+              "get-started/log-in",
+              "get-started/deposit",
+              "get-started/withdraw"
+            ],
+            "icon": "rocket"
+          },
+          {
+            "group": "Social trading",
+            "pages": [
+              "social/home-feed",
+              "social/copy-a-trade",
+              "social/thesis",
+              "social/profiles",
+              "social/leaderboard",
+              "social/rewards",
+              "social/share-pnl"
+            ],
+            "icon": "users"
           },
           {
             "group": "Trading",
-            "icon": "chart-candlestick",
             "pages": [
               "trading/overview",
               "trading/order-types",
               "trading/take-profit-stop-loss",
+              "trading/fees",
               "trading/portfolio",
-              "trading/pnl-sharing"
-            ]
+              "trading/favorites"
+            ],
+            "icon": "chart-candlestick"
           },
           {
-            "group": "Explorers",
-            "icon": "magnifying-glass",
+            "group": "Help",
             "pages": [
-              "explorers/clob-scan",
-              "explorers/pocket-scan"
-            ]
-          },
-          {
-            "group": "Platform",
-            "icon": "grid-2",
-            "pages": [
-              "platform/leaderboard",
-              "platform/announcements",
-              "platform/bug-report",
-              "platform/market-favorites"
-            ]
-          },
-          {
-            "group": "Roadmap",
-            "icon": "clock",
-            "pages": [
-              "coming-soon"
-            ]
+              "help/help-center",
+              "help/faq",
+              "help/regulatory",
+              "help/announcements"
+            ],
+            "icon": "circle-question"
           }
         ]
       },
@@ -95,5 +102,61 @@
   },
   "seo": {
     "indexHiddenPages": false
+  },
+  "redirects": [
+    {
+      "source": "/onboarding/getting-started",
+      "destination": "/get-started/getting-started"
+    },
+    {
+      "source": "/onboarding/connect-wallet",
+      "destination": "/get-started/log-in"
+    },
+    {
+      "source": "/onboarding/email-login",
+      "destination": "/get-started/log-in"
+    },
+    {
+      "source": "/onboarding/testnet-faucet",
+      "destination": "/get-started/deposit"
+    },
+    {
+      "source": "/trading/pnl-sharing",
+      "destination": "/social/share-pnl"
+    },
+    {
+      "source": "/platform/leaderboard",
+      "destination": "/social/leaderboard"
+    },
+    {
+      "source": "/platform/announcements",
+      "destination": "/help/announcements"
+    },
+    {
+      "source": "/platform/bug-report",
+      "destination": "/help/help-center"
+    },
+    {
+      "source": "/platform/market-favorites",
+      "destination": "/trading/favorites"
+    },
+    {
+      "source": "/explorers/clob-scan",
+      "destination": "/"
+    },
+    {
+      "source": "/explorers/pocket-scan",
+      "destination": "/"
+    },
+    {
+      "source": "/coming-soon",
+      "destination": "/"
+    }
+  ],
+  "footer": {
+    "socials": {
+      "website": "https://pocket.fi",
+      "discord": "https://discord.gg/CgSXdWwFDk"
+    }
   }
 }

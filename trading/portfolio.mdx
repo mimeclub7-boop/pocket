@@ -1,60 +1,42 @@
 ---
-title: "Portfolio: balances, positions, and history"
-description: "Portfolio is your account command center. Review account value, unrealized PnL, balances, positions, orders, and history in one place."
-sidebarTitle: "Portfolio"
+title: "Portfolio"
+description: "Your account value, positions, orders, and history in one place."
+keywords: ["portfolio", "account value", "positions", "history", "pnl"]
 ---
 
-Portfolio is your account command center: net worth, balances, open positions, and history tabs.
+**Portfolio** appears in the navigation after you log in.
 
-## Summary header
+## Account
 
-| Metric | Description |
+| Value | Meaning |
 | --- | --- |
-| Account value | Total equity across spot and perps |
-| Unrealized PnL | Mark-to-market on open perp positions |
-| Available balance | Free collateral for new orders |
+| Account value | USDC, token holdings at market value, and unrealized PnL on perps |
+| Unrealized PnL | Profit or loss on open positions |
+| Available margin | Balance you can use for new positions |
+| Rewards | Your total rewards. Click to open [Rewards](/social/rewards). |
 
-## Bottom panel tabs
+Account value only includes markets available on Pocket. If this wallet has positions in other Hyperliquid markets, or funds in Hyperliquid vaults or staking, those are not included. Hover or tap the info icon to see more.
+
+## Charts
+
+| Tab | Shows |
+| --- | --- |
+| Total Equity | Your account value over time |
+| Cumulative PnL | Total profit and loss since the start of the selected range |
+| PnL | Profit and loss for each period in the selected range |
+| Return % | Your return over the selected range |
+
+## Tabs
 
 | Tab | Content |
 | --- | --- |
-| **Balances** | Spot and perps USDC; internal transfers |
-| **Positions** | Open perp positions, entry, liq price, uPnL |
-| **Open Orders** | Resting limits and advanced triggers |
-| **Trade History** | Executed trades |
-| **Funding History** | Perp funding payments (perps only) |
-| **Order History** | All orders including canceled |
+| Balances | USDC and token balances |
+| Positions | Open positions with entry, mark, liquidation price, margin, PnL, and TP/SL |
+| Open Orders | Resting and conditional orders |
+| History | Your fills, with closed PnL after fees |
+| Funding History | Funding paid and received |
+| Deposits and withdrawals | Status and transaction links |
 
-Testnet V1 ships the core tabs; V2 adds richer history where backend aggregation is available.
+## Liquidation price shows "-"
 
-## Actions
-
-| Action | Testnet | Mainnet |
-| --- | --- | --- |
-| Send tokens | ✅ | ✅ |
-| Spot ↔ Perps transfer | ✅ | ✅ |
-| Deposit / Withdraw | Faucet only | ✅ (doc coming) |
-
-## Isolated margin (perps)
-
-On isolated positions you can **Add Margin** or **Remove Margin** to adjust liquidation distance without closing the position.
-
-<Tip>
-  Adding margin to an isolated position lowers the liquidation price. Removing margin raises it.
-</Tip>
-
-## Mobile
-
-Portfolio is available on mobile web with a simplified layout. Core balances and positions remain readable; some tables scroll horizontally.
-
-## Verify balances onchain
-
-<CardGroup cols={2}>
-  <Card title="Clob Scan" icon="magnifying-glass" href="/explorers/clob-scan">
-    Cross-check settlement transactions on the CLOB explorer.
-  </Card>
-
-  <Card title="Pocket Scan" icon="cube" href="/explorers/pocket-scan">
-    Verify onchain state on the Pocket Chain explorer.
-  </Card>
-</CardGroup>
+In cross margin, if your account value fully covers a position, there is no liquidation price, and Pocket shows "-".

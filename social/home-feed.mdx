@@ -1,0 +1,44 @@
+---
+title: "Home feed"
+description: "Home shows real fills from traders on Pocket, one card per position."
+keywords: ["home", "feed", "trade card", "live copies"]
+---
+
+**Home** is a live feed of real trades. Every card comes from an actual fill on Hyperliquid. Orders that have not filled do not appear.
+
+## Trade cards
+
+Each position gets one card. Adding to, reducing, or closing the position updates the same card. A card moves to the top again when the position is fully closed.
+
+| Card shows | Open position | Closed position |
+| --- | --- | --- |
+| Trader | Name, and a **Featured trader** label if applicable | Same |
+| Market and side | e.g. BTC Long | Same |
+| Price | Avg. entry | Avg. close and Avg. entry |
+| Result | Unrealized PnL and Return | Realized PnL and Return |
+| Size | Position value in $. Hover or tap to see the token amount. | Same |
+| Thesis | The trader's latest note on why they made the trade | Same |
+
+Return is PnL divided by the position's margin. Closed PnL includes fees and funding.
+
+A card can also show:
+
+- **Profit #N** or **ROI #N** when the trader is in the top 100 of that leaderboard
+- How many people copied the position
+
+## Filters
+
+| Filter | Options |
+| --- | --- |
+| Status | All, Open, Closed |
+| Market | All markets, Crypto, Stocks |
+
+## Live copies
+
+On desktop, the right side of Home shows who just copied whose trade, for example "Alex copied Mia's BTC Long". Amounts and results are never shown. Hover a row to copy the same trade. On mobile, live copies show as a one-line ticker.
+
+## Actions on a card
+
+- Click the trader's name to open their [profile](/social/profiles)
+- Click the card to see trade details and every Thesis on the position
+- Click **Copy trade** on an open position to [copy it](/social/copy-a-trade)

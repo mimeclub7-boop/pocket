@@ -1,76 +1,55 @@
 ---
-title: "Trading overview: spot and perps on Pocket"
-description: "Pocket supports spot and perpetual markets on a central limit order book. All fills settle on Pocket Chain and can be verified onchain."
-sidebarTitle: "Overview"
+title: "Trading overview"
+description: "Trade crypto and stock perpetuals on Pocket, powered by Hyperliquid."
+keywords: ["trade", "perps", "perpetuals", "leverage", "margin", "stocks"]
 ---
 
-Pocket supports **spot** and **perpetual (perps)** markets on a central limit order book (CLOB). All fills settle on Pocket Chain and can be verified in the explorers.
+Pocket lets you trade perpetual futures (perps) on Hyperliquid. Orders go to Hyperliquid's order book from your own account.
 
-## Market types
+## Markets
 
-<CardGroup cols={2}>
-  <Card title="Spot" icon="coins">
-    Buy or sell the base asset against a quote asset (for example, BTC/USDC). No leverage.
-  </Card>
+| Category | What it includes |
+| --- | --- |
+| Crypto | Hyperliquid perps such as BTC, ETH, and SOL |
+| Stocks | Perps on stocks, indices, and commodities |
 
-  <Card title="Perpetuals" icon="chart-line">
-    Trade price exposure with leverage. Positions are margined in USDC. Funding payments balance long/short interest over time.
-  </Card>
-</CardGroup>
+Markets are shown by token name, such as **BTC**, with the maximum leverage next to it, such as **40x**. Browse all markets on **Markets** or search from the top bar.
 
-## Trade page layout
+## Trade page
 
 | Area | Purpose |
 | --- | --- |
-| Chart | TradingView candlesticks, multiple timeframes |
-| Order book | Live bids/asks and depth |
-| Order panel | Side, size, price, leverage (perps), order type |
+| Market header | Price, 24h change, mark and oracle price, volume, open interest, funding rate |
+| Chart | Price chart with multiple timeframes |
+| Order book and trades | Live bids, asks, and recent fills |
+| Order panel | Margin mode, leverage, order type, side, size, TP/SL |
+| Account | Deposit, withdraw, and account values |
 | Bottom tabs | Balances, positions, open orders, history |
 
-## Margin modes (perps)
+## Size
+
+Enter **Size** in $. Size is the position value, not your margin. Margin required equals size divided by leverage. You can also switch the size unit to the token.
+
+The slider sets size as a share of your available margin. At 100%, it opens the largest position you can after estimated fees.
+
+The minimum order value is $10.
+
+## Margin modes
 
 | Mode | Description |
 | --- | --- |
-| **Cross** | Shared margin across all cross positions |
-| **Isolated** | Margin locked per position; supports add/remove margin on testnet |
+| Isolated | Margin is set per position. A liquidation only affects that position. You can add or remove margin. |
+| Cross | Positions share your account margin |
 
-## Testnet scope
+New positions default to **Isolated**. If you switch a market to Cross, Pocket remembers your choice for that market.
 
-| Capability | V1 | V2 |
-| --- | --- | --- |
-| Market / Limit orders | ✅ | ✅ |
-| Post-Only | — | — |
-| Reduce-Only | — | Mainnet |
-| Advanced stop / TP orders | — | ✅ |
-| TP/SL on order entry | — | ✅ |
-| One-click close all | — | Mainnet |
+## Liquidation
 
-## Before you trade
-
-<Steps>
-  <Step title="Complete onboarding">
-    Go through [Getting started](/onboarding/getting-started) to set up your wallet and fund your account.
-  </Step>
-  <Step title="Check your balance">
-    Ensure you have sufficient test USDC for the market you want to trade.
-  </Step>
-  <Step title="Set leverage and review risk">
-    For perps, set leverage and review the estimated liquidation price before submitting an order.
-  </Step>
-</Steps>
+If your margin falls too low, your position can be liquidated. The order panel shows an estimated liquidation price before you place an order. Use a stop loss to limit losses, but note that in fast markets liquidation can happen before a stop triggers.
 
 ## Related pages
 
-<CardGroup cols={3}>
-  <Card title="Order types" icon="receipt" href="/trading/order-types">
-    Learn about market, limit, stop, and TP orders.
-  </Card>
-
-  <Card title="Take profit & stop loss" icon="shield-check" href="/trading/take-profit-stop-loss">
-    Automate exits with TP and SL on perps.
-  </Card>
-
-  <Card title="Portfolio" icon="wallet" href="/trading/portfolio">
-    Track balances, positions, and history in one place.
-  </Card>
-</CardGroup>
+- [Order types](/trading/order-types)
+- [Take profit and stop loss](/trading/take-profit-stop-loss)
+- [Fees](/trading/fees)
+- [Portfolio](/trading/portfolio)

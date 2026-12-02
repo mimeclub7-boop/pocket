@@ -1,54 +1,36 @@
 ---
-title: "Order types: market, limit, stop, and TP"
-description: "Learn how to use market, limit, stop, and take-profit orders on Pocket. Covers basic V1 orders and advanced V2 trigger orders for perps."
-sidebarTitle: "Order Types"
+title: "Order types"
+description: "Market, limit, and conditional orders on Pocket."
+keywords: ["order types", "market order", "limit order", "stop", "conditional", "reduce only"]
 ---
 
-Pocket supports basic orders on both spot and perps, plus advanced trigger-based orders for perps on testnet V2. This page explains when and how to use each type, what fields to set, and how to cancel resting orders.
+## Market
 
-## Basic orders (V1)
+Fills immediately at the best available price. Use it when you want in or out now and accept slippage.
 
-Basic orders are available on both spot and perpetuals markets.
+## Limit
 
-### Market
+Rests on the order book at your price until it fills or you cancel it. Click **Mid** to fill in the mid price.
 
-A market order executes immediately at the best available price. You specify the side and size; the price is determined by the order book.
+## Conditional
 
-<Tip>
-  **Use when:** you need immediate execution and accept slippage.
-</Tip>
+Places an order when the price reaches your trigger price. Open the **Conditional** tab, set the trigger, and choose whether the order executes at market or at your limit price. Use it for stop entries, stop losses, and take profits.
 
-### Limit
+## Order options
 
-A limit order rests on the book at your chosen price until it is filled or canceled.
-
-<Tip>
-  **Use when:** you want a specific entry or exit price.
-</Tip>
-
-## Advanced orders (V2)
-
-Open the **Advanced** tab in the order panel to access trigger-based orders. Advanced orders are supported on perps in testnet V2. Exact market eligibility follows the in-app market selector.
-
-| Type | Trigger | Execution |
-| --- | --- | --- |
-| **Stop Market** | Price crosses stop trigger | Market order |
-| **Stop Limit** | Price crosses stop trigger | Limit order at your limit price |
-| **TP Market** | Price reaches take-profit trigger | Market order |
-| **TP Limit** | Price reaches take-profit trigger | Limit order |
-
-## Order panel fields
-
-| Field | Applies to |
+| Option | What it does |
 | --- | --- |
-| Side (Buy / Sell) | All |
-| Size | All |
-| Price | Limit, Stop Limit, TP Limit |
-| Trigger price | Stop\*, TP\* |
-| Leverage | Perps only |
-| Reduce only | Mainnet (not testnet) |
-| Post only | Mainnet (not testnet) |
+| Reduce only | The order can only reduce your position, never increase or flip it |
+| TP/SL | Attach take profit and stop loss to a new order. See [Take profit and stop loss](/trading/take-profit-stop-loss). |
 
-## Cancellation
+## Open orders
 
-Open the **Open Orders** tab in the bottom panel. You can cancel orders individually or use batch cancel when available.
+Resting and conditional orders appear in **Open Orders**. Cancel them there at any time.
+
+## Close a position
+
+In **Positions**, click **Close** to close at market. You can close part of a position by entering a size in $ or the token, or close all of it with **Max**. Closing below $10 in value requires closing the full position.
+
+## Order confirmation
+
+By default, Pocket asks you to confirm orders and closes. You can turn confirmations off in **Settings** or with **Don't show this again**.

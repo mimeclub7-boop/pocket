@@ -1,65 +1,34 @@
 ---
-title: "Take profit and stop loss orders"
-description: "Attach TP and SL to perp orders on testnet V2, or use standalone advanced triggers. Manage triggers on open positions and review execution behavior."
-sidebarTitle: "TP & SL"
+title: "Take profit and stop loss"
+description: "Set TP/SL by price or by percentage of margin."
+keywords: ["take profit", "stop loss", "tp/sl", "roe"]
 ---
 
-Testnet V2 adds TP/SL in two ways: attached to new orders and as standalone advanced orders. This page covers how to set them up, manage them on open positions, and understand their execution behavior.
+Take profit (TP) and stop loss (SL) close your position automatically when the price reaches your trigger.
 
-## Attach TP/SL when placing an order
+## Set TP/SL
 
-On the perps order panel (V2):
+- **On a new order**: check **Take Profit / Stop Loss** in the order panel or Copy trade panel
+- **On an open position**: click TP/SL on the position in **Positions**
 
-<Steps>
-  <Step title="Enable TP/SL">
-    Check the **TP/SL** checkbox on the order panel.
-  </Step>
-  <Step title="Set trigger prices">
-    Enter your take-profit and/or stop-loss prices (or offsets, per UI mode).
-  </Step>
-  <Step title="Submit the primary order">
-    When the primary order fills, linked TP/SL orders are created for the resulting position.
-  </Step>
-</Steps>
+You can enter a trigger price, a percentage, or an amount. The three stay in sync.
 
-## Standalone advanced TP/SL
+## Percentages are of your margin
 
-Use the **Advanced** tab for trigger-based orders without attaching to a new entry:
+Gain and Loss percentages are measured against the position's margin, not the price move.
 
-- **TP Market / TP Limit**: lock in profit at a target price
-- **Stop Market / Stop Limit**: cut loss or protect gains
+| Example | Result |
+| --- | --- |
+| 10x long, Loss 10% | The stop triggers when you have lost 10% of your margin, about a 1% price drop |
+| 20x long, Gain 10% | The take profit triggers at about a 0.5% price rise |
 
-See [Order types](/trading/order-types) for field definitions and triggers.
+Trigger price for a long = entry price × (1 + percentage ÷ leverage). For a short = entry price × (1 − percentage ÷ leverage). Fees and funding are not included.
 
-## Managing TP/SL on open positions
-
-From the **Positions** tab, view existing TP/SL orders linked to each position. You can edit or cancel triggers before they fire.
-
-## Execution notes
+## Good to know
 
 | Topic | Detail |
 | --- | --- |
-| Trigger source | Mark price / index per market configuration |
-| Partial fills | TP/SL size follows position size rules in the UI |
-| Liquidation | Liquidation can occur before a stop triggers in fast markets |
-| Spot | TP/SL attachment is perps-focused on testnet V2 |
-
-<Warning>
-  Liquidation can occur before a stop triggers in fast markets. Always monitor margin and liquidation distance.
-</Warning>
-
-## Common issues
-
-<AccordionGroup>
-  <Accordion title="Stop did not trigger">
-    The trigger price may not have been reached. Check whether you are comparing mark price versus last price.
-  </Accordion>
-
-  <Accordion title="Order rejected">
-    Your size may be below the market minimum, or you may have insufficient margin for the order.
-  </Accordion>
-
-  <Accordion title="TP/SL missing after fill">
-    The parent order may have only partially filled. Check the **Open Orders** tab for the remaining size.
-  </Accordion>
-</AccordionGroup>
+| One TP/SL per position | Adding to a position keeps the existing TP/SL |
+| Partial close | TP/SL size follows the remaining position |
+| Fast markets | A position can be liquidated before a stop triggers |
+| Saved orders | TP/SL orders are saved by trigger price |
