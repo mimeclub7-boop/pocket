@@ -1,7 +1,7 @@
 ---
 title: "Fees"
 description: "Trading, funding, deposit, and withdrawal fees on Pocket."
-keywords: ["fees", "trading fee", "funding", "withdrawal fee"]
+keywords: ["fees", "trading fee", "funding", "deposit fee", "card fee", "apple pay", "withdrawal fee", "gas"]
 ---
 
 ## Trading fees
@@ -14,16 +14,33 @@ Pocket shows one **total fee rate** in the order panel and the Copy trade panel.
 
 Your rate can be lower if your Hyperliquid volume puts you in a lower fee tier. Stock markets can have different rates. The order panel always shows your current rate.
 
+Pocket takes no share of your profit, including on copied trades.
+
 Taker orders take liquidity, such as market orders. Maker orders add liquidity, such as limit orders that rest on the book.
 
 ## Funding
 
 Perps pay or receive funding, usually every hour, to keep the perp price close to the spot price. The current rate and countdown are in the market header. Your funding payments are in **Funding History**.
 
-## Deposits and withdrawals
+## Deposits
+
+Pocket doesn't charge a fee on deposits. Depending on how you deposit, the network, your exchange, or our payment partner may charge one.
+
+| Deposit method | Fee |
+| --- | --- |
+| Transfer on the Hyperliquid network | No fee from Pocket. Your exchange or wallet may charge its own withdrawal fee. |
+| Transfer on Arbitrum | No fee from Pocket. The funds are moved to your Hyperliquid account for you. Your exchange or wallet may charge its own withdrawal fee. |
+| Wallet deposit (USDC on Arbitrum) | No fee, and you don't need ETH for gas. You only sign in your wallet. |
+| Card, Apple Pay, or Google Pay | Our payment partner charges a processing fee and a currency conversion spread. Pocket adds no fee. |
+
+For card, Apple Pay, and Google Pay, the payment window shows the fee and the USDC you will receive before you pay. See [Deposit](/get-started/deposit).
+
+## Withdrawals
 
 | | Fee |
 | --- | --- |
-| Deposit on the Hyperliquid network | No Pocket fee. Your exchange or wallet may charge a withdrawal fee. |
-| Other deposit methods | Shown before you confirm |
-| Withdrawal | Shown before you confirm, with the amount you receive |
+| Withdrawal | Shown before you confirm, together with the amount you receive |
+
+## Gas
+
+You don't pay gas fees to trade. Orders, TP/SL, and position changes on Pocket need no ETH or other gas token.
